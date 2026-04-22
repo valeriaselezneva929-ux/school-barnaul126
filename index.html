@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>МБОУ «СОШ №126» | Барнаул | Инновационная школа</title>
+    <!-- Шрифты: Montserrat для заголовков, Roboto для текста -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS анимации -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #FFFFFF;
+            --accent-blue: #1E40AF;     /* более насыщенный синий */
+            --accent-light: #DBEAFE;
+            --graphite: #1E293B;
+            --light-gray: #F8FAFE;
+            --border-gray: #E2E8F0;
+            --blue-hover: #1E3A8A;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.02);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--white);
+            color: var(--graphite);
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* фиксированная шапка */
+        .main-header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1100;
+            border-bottom: 3px solid var(--accent-blue);
+            transition: all 0.2s;
+        }
+
+        .header-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 12px 0;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--accent-blue), #3B82F6);
+            width: 56px;
+            height: 56px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            box-shadow: 0 8px 14px -6px rgba(30,64,175,0.3);
+        }
+
+        .school-name h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.45rem;
+            color: var(--graphite);
+            line-height: 1.2;
+        }
+        .school-name p {
+            font-size: 0.75rem;
+            color: #5b6e8c;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--accent-blue);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Roboto', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .btn-primary:hover {
+            background: var(--blue-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline:hover {
+            background: var(--accent-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* навигация верхнего уровня */
+        .nav-wrapper {
+            background: var(--white);
+            border-top: 1px solid var(--border-gray);
+            border-bottom: 1px solid var(--border-gray);
+        }
+        .main-nav {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 32px;
+            padding: 14px 0;
+        }
+        .main-nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--graphite);
+            transition: 0.2s;
+            position: relative;
+        }
+        .main-nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.2s;
+        }
+        .main-nav a:hover:after {
+            width: 100%;
+        }
+        .main-nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* hero section */
+        .hero {
+            background: linear-gradient(125deg, #F0F7FF 0%, #FFFFFF 80%);
+            padding: 60px 0;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .hero-text h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--graphite);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #475569;
+            max-width: 550px;
+        }
+
+        /* карточки виджетов (второй уровень) */
+        .widgets-section {
+            padding: 50px 0 30px;
+            background: var(--white);
+        }
+        .widgets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            margin-bottom: 20px;
+        }
+        .widget-card {
+            background: var(--light-gray);
+            border-radius: 32px;
+            padding: 28px 20px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.02);
+            box-shadow: var(--shadow-sm);
+        }
+        .widget-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            background: white;
+        }
+        .widget-icon {
+            font-size: 42px;
+            color: var(--accent-blue);
+            margin-bottom: 18px;
+        }
+        .widget-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* секции контента */
+        .section-pad {
+            padding: 70px 0;
+            border-bottom: 1px solid var(--border-gray);
+        }
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--graphite);
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--accent-blue);
+            border-radius: 4px;
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .sidebar {
+            flex: 1;
+            min-width: 220px;
+            background: var(--light-gray);
+            border-radius: 32px;
+            padding: 28px;
+            height: fit-content;
+            box-shadow: var(--shadow-sm);
+        }
+        .sidebar ul {
+            list-style: none;
+        }
+        .sidebar li {
+            margin-bottom: 18px;
+        }
+        .sidebar a {
+            text-decoration: none;
+            color: var(--graphite);
+            font-weight: 500;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sidebar a i {
+            color: var(--accent-blue);
+            width: 22px;
+        }
+        .sidebar a:hover {
+            color: var(--accent-blue);
+            transform: translateX(4px);
+        }
+        .main-content {
+            flex: 3;
+            background: white;
+            border-radius: 32px;
+            padding: 24px 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .breadcrumb {
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+        }
+
+        /* footer */
+        footer {
+            background: var(--graphite);
+            color: #cbd5e1;
+            padding: 56px 0 28px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .footer-col a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .footer-col a:hover {
+            color: white;
+        }
+        .social-icons a {
+            background: rgba(255,255,255,0.1);
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 12px;
+            transition: 0.2s;
+        }
+        .social-icons a:hover {
+            background: var(--accent-blue);
+            transform: translateY(-3px);
+        }
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #4b5e72;
+            padding-top: 28px;
+            font-size: 0.85rem;
+        }
+
+        /* модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(3px);
+        }
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 40px;
+            padding: 32px;
+            position: relative;
+            animation: fadeUp 0.3s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .close-modal {
+            position: absolute;
+            right: 22px;
+            top: 18px;
+            font-size: 28px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .close-modal:hover {
+            color: var(--accent-blue);
+        }
+
+        input, select, textarea {
+            font-family: 'Roboto', sans-serif;
+            transition: 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(30,64,175,0.2);
+        }
+
+        @media (max-width: 780px) {
+            .header-flex { flex-direction: column; align-items: flex-start; }
+            .hero-text h2 { font-size: 2rem; }
+            .main-nav { gap: 18px; justify-content: space-between; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="container">
+        <div class="header-flex">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="school-name">
+                    <h1>МБОУ «СОШ №126»</h1>
+                    <p>г. Барнаул | Алтайский край</p>
+                </div>
+            </div>
+            <div class="header-buttons">
+                <button class="btn-primary" id="openEnrollModalBtn"><i class="fas fa-pen-fancy"></i> Записаться в кружок</button>
+                <button class="btn-outline" id="diaryBtn"><i class="fas fa-book-open"></i> Электронный дневник</button>
+            </div>
+        </div>
+    </div>
+    <div class="nav-wrapper">
+        <div class="container">
+            <ul class="main-nav">
+                <li><a href="#about" data-section="about">О школе</a></li>
+                <li><a href="#resource" data-section="resource">Ресурсный центр</a></li>
+                <li><a href="#students" data-section="students">Ученикам</a></li>
+                <li><a href="#parents" data-section="parents">Родителям</a></li>
+                <li><a href="#admission" data-section="admission">Поступающим</a></li>
+                <li><a href="#contacts" data-section="contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text" data-aos="fade-right">
+                <h2>Крупнейшая инновационная <br>площадка Алтая</h2>
+                <p>3D-принтеры, станки с ЧПУ, робототехника, высокие результаты ЕГЭ и комфортная среда для развития.</p>
+                <button class="btn-primary" id="applyFastBtn" style="margin-top: 28px;"><i class="fas fa-paper-plane"></i> Подать заявление →</button>
+            </div>
+            <div data-aos="fade-left"><i class="fas fa-microchip" style="font-size: 120px; color: var(--accent-blue); opacity: 0.2;"></i></div>
+        </div>
+    </section>
+
+    <!-- Виджеты -->
+    <section class="widgets-section">
+        <div class="container">
+            <div class="widgets-grid">
+                <div class="widget-card" id="widgetGrades" data-aos="zoom-in-up" data-aos-delay="50">
+                    <div class="widget-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Успеваемость</h3>
+                    <p>Средний балл, рейтинг классов</p>
+                </div>
+                <div class="widget-card" id="widgetSchedule" data-aos="zoom-in-up" data-aos-delay="100">
+                    <div class="widget-icon"><i class="fas fa-calendar-day"></i></div>
+                    <h3>Расписание</h3>
+                    <p>Уроки, звонки, замены</p>
+                </div>
+                <div class="widget-card" id="widgetHomework" data-aos="zoom-in-up" data-aos-delay="150">
+                    <div class="widget-icon"><i class="fas fa-tasks"></i></div>
+                    <h3>Домашнее задание</h3>
+                    <p>Актуальные задания</p>
+                </div>
+                <div class="widget-card" id="widgetEvents" data-aos="zoom-in-up" data-aos-delay="200">
+                    <div class="widget-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Мероприятия</h3>
+                    <p>События и конкурсы</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Динамические секции (улучшенный интерактив) -->
+    <div id="about" class="section-pad">
+        <div class="container">
+            <h2 class="section-title">О школе</h2>
+            <div class="page-wrapper">
+                <div class="sidebar">
+                    <ul>
+                        <li><a href="#" data-sub="history"><i class="fas fa-landmark"></i> История</a></li>
+                        <li><a href="#" data-sub="mission"><i class="fas fa-bullseye"></i> Миссия</a></li>
+                        <li><a href="#" data-sub="admin"><i class="fas fa-users"></i> Администрация</a></li>
+                        <li><a href="#" data-sub="teachers"><i class="fas fa-chalkboard-user"></i> Педагогический состав</a></li>
+                        <li><a href="#" data-sub="achievements"><i class="fas fa-trophy"></i> Достижения</a></li>
+                    </ul>
+                </div>
+                <div class="main-content" id="aboutContent">
+                    <div class="breadcrumb"><i class="fas fa-home"></i> Главная / О школе / История</div>
+                    <h3>История школы №126</h3>
+                    <p>Основана в 1965 году, с 2015 года — инновационная площадка. Сегодня это современный образовательный комплекс с тремя корпусами, ресурсным центром цифровых технологий и высокими результатами ЕГЭ.</p>
+                    <p>🏆 Победитель краевого конкурса «Лучшая школа Алтая» 2023. Более 300 призёров олимпиад за последние 3 года.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="resource" class="section-pad" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title">Ресурсный центр</h2>
+            <div class="page-wrapper">
+                <div class="sidebar">
+                    <ul>
+                        <li><a href="#" data-sub-res="equip"><i class="fas fa-print"></i> Оборудование (3D, ЧПУ)</a></li>
+                        <li><a href="#" data-sub-res="circles"><i class="fas fa-cubes"></i> Кружки и секции</a></li>
+                        <li><a href="#" data-sub-res="schedule"><i class="fas fa-clock"></i> Расписание занятий</a></li>
+                        <li><a href="#" data-sub-res="paid"><i class="fas fa-ruble-sign"></i> Платные услуги</a></li>
+                    </ul>
+                </div>
+                <div class="main-content" id="resourceContent">
+                    <div class="breadcrumb">Главная / Ресурсный центр / Оборудование</div>
+                    <h3>3D-принтеры и станки с ЧПУ</h3>
+                    <p>В нашем распоряжении 12 современных 3D-принтеров, лазерный гравер, фрезерный станок с ЧПУ. Ученики создают прототипы, участвуют в инженерных конкурсах.</p>
+                    <button class="btn-primary" id="openEnrollModalBtn2" style="margin-top: 16px;"><i class="fas fa-rocket"></i> Записаться в кружок</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="students" class="section-pad">
+        <div class="container">
+            <h2 class="section-title">Ученикам</h2>
+            <div class="page-wrapper">
+                <div class="sidebar">
+                    <ul>
+                        <li><a href="#" data-sub-stud="schedule"><i class="fas fa-table"></i> Расписание уроков</a></li>
+                        <li><a href="#" data-sub-stud="diary"><i class="fas fa-book"></i> Электронный дневник</a></li>
+                        <li><a href="#" data-sub-stud="circles"><i class="fas fa-puzzle-piece"></i> Кружки и секции</a></li>
+                        <li><a href="#" data-sub-stud="olympiads"><i class="fas fa-medal"></i> Олимпиады</a></li>
+                        <li><a href="#" data-sub-stud="prof"><i class="fas fa-briefcase"></i> Профориентация</a></li>
+                    </ul>
+                </div>
+                <div class="main-content" id="studentsContent">
+                    <div class="breadcrumb">Главная / Ученикам / Расписание уроков</div>
+                    <h3>Расписание на текущую неделю</h3>
+                    <p>Понедельник: Алгебра, Физика, Информатика, 3D-моделирование. Вторник: Русский, Литература, История... Полное расписание доступно в Эл. дневнике.</p>
+                    <button class="btn-outline" id="diaryBtn2"><i class="fas fa-sign-in-alt"></i> Войти в дневник</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="parents" class="section-pad" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title">Родителям</h2>
+            <div class="page-wrapper">
+                <div class="sidebar">
+                    <ul><li><i class="fas fa-chart-simple"></i> Электронный дневник</li><li><i class="fas fa-utensils"></i> Питание</li><li><i class="fas fa-file-signature"></i> Образцы заявлений</li><li><i class="fas fa-phone-alt"></i> Телефоны доверия</li></ul>
+                </div>
+                <div class="main-content">
+                    <h3>Информация для родителей</h3>
+                    <p><strong>Родительские взносы:</strong> разделение по статьям (питание, охрана, хознужды). История платежей доступна в личном кабинете.</p>
+                    <button class="btn-outline" id="historyPayBtn"><i class="fas fa-receipt"></i> История платежей</button>
+                    <p style="margin-top: 24px;">📞 Телефон доверия: 8-800-2000-122, школьный психолог +7 (3852) 33-44-55</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="admission" class="section-pad">
+        <div class="container">
+            <h2 class="section-title">Поступающим</h2>
+            <div class="page-wrapper">
+                <div class="sidebar">
+                    <ul><li><i class="fas fa-child"></i> Первоклассникам</li><li><i class="fas fa-file-alt"></i> Перечень документов</li><li><i class="fas fa-question-circle"></i> Часто задаваемые вопросы</li></ul>
+                </div>
+                <div class="main-content">
+                    <h3>Правила приёма в 1 класс</h3>
+                    <p>Документы: паспорт родителя, свидетельство о рождении, мед. полис, прописка. Приём заявлений с 1 апреля.</p>
+                    <button class="btn-primary" id="sampleAppBtn"><i class="fas fa-download"></i> Скачать образец заявления</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contacts" class="section-pad" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="flex" style="display: flex; flex-wrap: wrap; gap: 40px;">
+                <div style="flex:1" data-aos="fade-right">
+                    <h3><i class="fas fa-map-marker-alt"></i> 3 корпуса школы</h3>
+                    <p>📍 ул. Юрина, 201 — основной корпус<br>📍 ул. Энтузиастов, 56 — начальная школа<br>📍 пр. Ленина, 120 — Ресурсный центр</p>
+                    <p><i class="fas fa-phone-alt"></i> +7 (3852) 55-66-77 (приёмная)<br><i class="fas fa-envelope"></i> school126@barnaul-edu.ru</p>
+                </div>
+                <div style="flex:1" data-aos="fade-left">
+                    <h3>Обратная связь</h3>
+                    <form id="feedbackForm">
+                        <input type="text" placeholder="Ваше имя" style="width:100%; padding:12px; border-radius: 32px; border:1px solid #ccc; margin-bottom:12px;">
+                        <input type="email" placeholder="E-mail" style="width:100%; padding:12px; border-radius:32px; margin-bottom:12px;">
+                        <textarea rows="3" placeholder="Сообщение" style="width:100%; border-radius:24px; padding:12px;"></textarea>
+                        <button type="submit" class="btn-primary" style="margin-top:12px; width:100%"><i class="fas fa-paper-plane"></i> Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>МБОУ СОШ №126</h4><p>Лицензия Л035-01234-77/00123456<br>© 2025 Все права защищены.</p></div>
+            <div class="footer-col"><h4>Навигация</h4><a href="#about">О школе</a><br><a href="#resource">Ресурсный центр</a><br><a href="#students">Ученикам</a><br><a href="#parents">Родителям</a></div>
+            <div class="footer-col"><h4>Контакты</h4><p>+7 (3852) 55-66-77</p><div class="social-icons"><a href="#"><i class="fab fa-vk"></i></a><a href="#"><i class="fab fa-telegram"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+        </div>
+        <div class="copyright">МБОУ «СОШ №126» г. Барнаул — школа цифровых технологий и лидерства</div>
+    </div>
+</footer>
+
+<!-- Модальное окно -->
+<div id="enrollModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3><i class="fas fa-puzzle-piece"></i> Запись в кружок</h3>
+        <form id="enrollForm">
+            <input type="text" placeholder="ФИО ученика" style="width:100%; margin-bottom:12px; padding:12px; border-radius:28px; border:1px solid #ccc;" required>
+            <input type="text" placeholder="Класс" style="width:100%; margin-bottom:12px; padding:12px; border-radius:28px;" required>
+            <select style="width:100%; padding:12px; border-radius:28px; margin-bottom:16px;">
+                <option>Робототехника</option>
+                <option>3D-моделирование</option>
+                <option>Станки с ЧПУ</option>
+                <option>Программирование Python</option>
+            </select>
+            <button type="submit" class="btn-primary" style="width:100%">Отправить заявку</button>
+        </form>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, once: true });
+    
+    const modal = document.getElementById('enrollModal');
+    const openBtns = document.querySelectorAll('#openEnrollModalBtn, #openEnrollModalBtn2');
+    const closeSpan = document.querySelector('.close-modal');
+    openBtns.forEach(btn => btn.onclick = () => modal.style.display = 'flex');
+    closeSpan.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if(e.target === modal) modal.style.display = 'none'; };
+
+    document.getElementById('enrollForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('✅ Заявка принята! Скоро с вами свяжутся.');
+        modal.style.display = 'none';
+    });
+
+    // Виджеты
+    document.getElementById('widgetGrades')?.addEventListener('click', () => alert('📊 Успеваемость: Математика 4.5, Русский 4.8, Физика 5.0. Средний балл 4.7'));
+    document.getElementById('widgetSchedule')?.addEventListener('click', () => alert('📅 Расписание на сегодня: 1) Алгебра 8:30, 2) Физика 9:20, 3) 3D-моделирование 10:20'));
+    document.getElementById('widgetHomework')?.addEventListener('click', () => alert('📚 ДЗ: §23 упр.5, проект по робототехнике, читать стр. 89-95'));
+    document.getElementById('widgetEvents')?.addEventListener('click', () => alert('🎉 Ближайшее: Олимпиада по 3D-моделированию 20 мая, День открытых дверей 25 мая.'));
+
+    const diaryBtns = document.querySelectorAll('#diaryBtn, #diaryBtn2');
+    diaryBtns.forEach(btn => btn.onclick = () => alert('🔐 Демо-вход в электронный дневник. Реальная авторизация через Госуслуги.'));
+    document.getElementById('applyFastBtn')?.addEventListener('click', () => document.getElementById('admission').scrollIntoView({behavior: 'smooth'}));
+    document.getElementById('sampleAppBtn')?.addEventListener('click', () => alert('📄 Скачивание образца заявления (PDF)'));
+    document.getElementById('historyPayBtn')?.addEventListener('click', () => alert('💰 История родительских взносов: питание 2500₽, взносы 1200₽, оплачено полностью.'));
+    document.getElementById('feedbackForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('✉️ Сообщение отправлено! Мы ответим вам в ближайшее время.');
+        e.target.reset();
+    });
+
+    // Динамическое меню для О школе
+    const aboutDiv = document.getElementById('aboutContent');
+    const subMap = {
+        history: '<div class="breadcrumb"><i class="fas fa-home"></i> Главная / О школе / История</div><h3>История школы №126</h3><p>Основана в 1965 году, с 2015 — инновационная площадка. Гордимся выпускниками: космонавты, инженеры.</p>',
+        mission: '<div class="breadcrumb">Главная / О школе / Миссия</div><h3>Миссия школы</h3><p>Качество, безопасность, технологичность. Воспитываем лидеров цифрового поколения и граждан России.</p>',
+        admin: '<div class="breadcrumb">Главная / О школе / Администрация</div><h3>Директор: Иванова Елена Павловна</h3><p>Заслуженный учитель РФ. Завучи: Петрова А.И., Сидоров В.Н., Морозова Т.С.</p>',
+        teachers: '<div class="breadcrumb">Главная / О школе / Педагоги</div><h3>Педагогический состав</h3><p>87 учителей высшей категории, победители конкурса «Учитель года». Постоянное повышение квалификации.</p>',
+        achievements: '<div class="breadcrumb">Главная / О школе / Достижения</div><h3>Награды и успехи</h3><p>🏅 ТОП-100 лучших школ России (2024), победители ВсОШ по информатике, техническому творчеству.</p>'
+    };
+    document.querySelectorAll('[data-sub]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const sub = link.getAttribute('data-sub');
+            if(aboutDiv && subMap[sub]) aboutDiv.innerHTML = subMap[sub];
+        });
+    });
+    // Ресурсный центр
+    const resDiv = document.getElementById('resourceContent');
+    document.querySelectorAll('[data-sub-res]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            if(resDiv) resDiv.innerHTML = '<div class="breadcrumb">Главная / Ресурсный центр / Информация</div><h3>Новое оборудование</h3><p>3D-принтеры Picaso, станок с ЧПУ, лазерный гравер. Запись в кружки открыта на текущий учебный год.</p><button class="btn-primary" id="openEnrollModalBtn3" style="margin-top:16px;">Записаться</button>';
+            const newBtn = document.getElementById('openEnrollModalBtn3');
+            if(newBtn) newBtn.onclick = () => modal.style.display = 'flex';
+        });
+    });
+    // Ученикам контент
+    const studentsContent = document.getElementById('studentsContent');
+    document.querySelectorAll('[data-sub-stud]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const type = link.getAttribute('data-sub-stud');
+            if(type === 'schedule') studentsContent.innerHTML = '<div class="breadcrumb">Главная / Ученикам / Расписание</div><h3>Расписание звонков</h3><p>1 урок: 8:30-9:10, перемена 15 мин. Полное расписание в разделе Дневник.</p>';
+            else if(type === 'diary') studentsContent.innerHTML = '<div class="breadcrumb">Главная / Ученикам / Дневник</div><h3>Электронный дневник</h3><p>Оценки, домашние задания, комментарии учителей. <button class="btn-outline mt-2">Войти</button></p>';
+            else studentsContent.innerHTML = '<div class="breadcrumb">Главная / Ученикам / Активности</div><h3>Кружки и олимпиады</h3><p>Более 20 направлений: спорт, IT, дизайн, волонтерство.</p>';
+        });
+    });
+
+    // Плавный скролл для навигации
+    document.querySelectorAll('.main-nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if(href && href.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
